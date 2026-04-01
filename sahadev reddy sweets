@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahadev Reddy Sweets</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap');
+
+body {margin:0;font-family:'Poppins',sans-serif;background:#0c0c0c;color:#fff;}
+
+header {
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 40px;background:#111;
+}
+
+.logo {display:flex;align-items:center;gap:10px;font-family:'Playfair Display';color:#d4af37;}
+.logo img {width:40px;}
+
+nav a {margin:0 10px;color:#ccc;text-decoration:none;}
+
+.hero {
+height:70vh;
+background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') center/cover;
+display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.hero h1 {font-size:45px;}
+
+.section-title {text-align:center;margin:40px 0;color:#d4af37;}
+
+.products {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;padding:20px 40px;
+}
+
+.card {
+background:#1a1a1a;border-radius:15px;overflow:hidden;transition:.3s;
+}
+.card:hover {transform:scale(1.05);}
+
+.card img {width:100%;height:200px;object-fit:cover;}
+.card-content {padding:15px;}
+.price {color:#d4af37;}
+
+.btn {
+width:100%;padding:10px;margin-top:8px;border:none;cursor:pointer;
+}
+.cartbtn {background:#d4af37;color:black;}
+.call {background:#25D366;}
+.pay {background:#6c5ce7;}
+
+#cart {
+position:fixed;right:10px;top:10px;
+width:250px;background:#111;padding:15px;border-radius:10px;
+}
+
+.about, .contact {
+padding:40px;text-align:center;
+}
+
+iframe {width:100%;height:300px;border:none;}
+
+footer {
+text-align:center;padding:20px;background:#111;margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png">
+Sahadev Reddy Sweets
+</div>
+<nav>
+<a href="#">Home</a>
+<a href="#">Menu</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Authentic Indian Sweets</h1>
+</section>
+
+<h2 class="section-title">🍬 Our Special Menu</h2>
+
+<div class="products" id="products"></div>
+
+<!-- CART -->
+<div id="cart">
+<h3>🛒 Cart</h3>
+<div id="cartItems"></div>
+<p>Total: ₹<span id="total">0</span></p>
+<button class="btn call" onclick="callNow()">Call to Order</button>
+<button class="btn pay" onclick="payNow()">Pay Now</button>
+</div>
+
+<!-- ABOUT -->
+<div class="about">
+<h2>About Us</h2>
+<p>Serving fresh and premium sweets with authentic taste. Made with love and tradition.</p>
+</div>
+
+<!-- CONTACT -->
+<div class="contact" id="contact">
+<h2>Contact Us</h2>
+<p>📞 04040171516</p>
+<p>📍 Hyderabad, India</p>
+
+<!-- GOOGLE MAP -->
+<iframe src="https://maps.google.com/maps?q=Hyderabad&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+</div>
+
+<footer>© 2026 Sahadev Reddy Sweets</footer>
+
+<script>
+
+let products = [
+{ name:"Kaju Katli", price:800, img:"https://images.unsplash.com/photo-1612197529227-2b0eec2206c6" },
+{ name:"Gulab Jamun", price:300, img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7" },
+{ name:"Rasgulla", price:350, img:"https://images.unsplash.com/photo-1625944233004-1f5c9c2a0e8f" },
+{ name:"Mysore Pak", price:450, img:"https://images.unsplash.com/photo-1606755962773-0b1f1c8c9f6d" },
+{ name:"Jalebi", price:250, img:"https://images.unsplash.com/photo-1625944233004-1f5c9c2a0e8f" },
+{ name:"Badam Halwa", price:600, img:"https://images.unsplash.com/photo-1613145993487-c8c2a8e1c8f2" }
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function display(){
+let html="";
+products.forEach((p,i)=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<div class="card-content">
+<h3>${p.name}</h3>
+<p class="price">₹${p.price}</p>
+<button class="btn cartbtn" onclick="add(${i})">Add to Cart</button>
+</div>
+</div>`;
+});
+document.getElementById("products").innerHTML=html;
+}
+display();
+
+function add(i){
+cart.push(products[i]);
+localStorage.setItem("cart",JSON.stringify(cart));
+updateCart();
+}
+
+function updateCart(){
+let html=""; let total=0;
+cart.forEach(p=>{
+total+=p.price;
+html+=`<p>${p.name} - ₹${p.price}</p>`;
+});
+document.getElementById("cartItems").innerHTML=html;
+document.getElementById("total").innerText=total;
+}
+updateCart();
+
+// 📞 CALL BUTTON
+function callNow(){
+window.location.href = "tel:04040171516";
+}
+
+// 💳 PAYMENT
+function payNow(){
+let total=document.getElementById("total").innerText;
+let upi="yourupi@upi"; // CHANGE
+window.location.href=`upi://pay?pa=${upi}&pn=Sahadev Reddy Sweets&am=${total}&cu=INR`;
+}
+
+</script>
+
+</body>
+</html>
